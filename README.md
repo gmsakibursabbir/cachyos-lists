@@ -179,6 +179,161 @@ Increase brightness:
 ddcutil setvcp 10 +10
 ```
 
+
+
+### Install iNiR on CachyOS Niri
+
+> This guide assumes you already have **CachyOS Niri Edition** installed and working.
+
+### Update Your System
+
+```bash
+sudo pacman -Syu
+```
+
+### Install Git and Build Tools
+
+```bash
+sudo pacman -S git base-devel
+```
+
+### Clone the iNiR Repository
+
+```bash
+git clone https://github.com/snowarch/inir.git
+cd inir
+```
+
+### Start the Installer
+
+Interactive mode:
+
+```bash
+./setup install
+```
+
+Automatic mode:
+
+```bash
+./setup install -y
+```
+
+The installer automatically handles:
+
+* Dependencies
+* Theming
+* System configuration
+* Services
+* Niri integration
+
+After installation, start iNiR with:
+
+```bash
+inir run
+```
+
+Or log out and back in.
+
+### Verify Installation
+
+Check version:
+
+```bash
+inir version
+```
+
+Check logs:
+
+```bash
+inir logs
+```
+
+Run diagnostics:
+
+```bash
+inir doctor
+```
+
+Update iNiR:
+
+```bash
+inir update
+```
+
+### Recommended Packages for CachyOS Niri
+
+Install useful tools:
+
+```bash
+sudo pacman -S \
+cliphist \
+hyprpicker \
+grim \
+slurp \
+wf-recorder \
+ddcutil \
+playerctl \
+brightnessctl \
+pavucontrol \
+network-manager-applet \
+kitty \
+yazi
+```
+
+### Common iNiR Keybinds
+
+| Key               | Action            |
+| ----------------- | ----------------- |
+| Super + Space     | Overview/Search   |
+| Super + V         | Clipboard History |
+| Super + Shift + S | Screenshot        |
+| Super + Shift + X | OCR               |
+| Alt + Tab         | Window Switcher   |
+| Super + ,         | Settings          |
+
+### If You Have Noctalia Installed
+
+Check for Noctalia:
+
+```bash
+pacman -Qs noctalia
+```
+
+Recent iNiR releases automatically handle known shell conflicts (Noctalia, DankMaterialShell, etc.) during installation, so manual removal is usually unnecessary.
+
+### CachyOS Niri Packages
+
+Verify your Niri environment:
+
+```bash
+pacman -Qs cachyos-niri
+```
+
+CachyOS provides dedicated Niri settings packages and Niri+Noctalia packages if you need them later.
+
+### Post-Install Checklist
+
+* [ ] iNiR launches successfully
+* [ ] Clipboard history works (Super+V)
+* [ ] Screenshot tool works
+* [ ] Color picker works
+* [ ] Screen recorder works
+* [ ] Audio controls work
+* [ ] DDCUtil controls monitor brightness
+* [ ] Nerd Font installed
+* [ ] Kitty terminal installed
+* [ ] Yazi file manager installed
+
+### Update Everything Later
+
+```bash
+sudo pacman -Syu
+cd ~/inir
+git pull
+./setup update
+```
+
+
 Decrease brightness:
 
 ```bash
